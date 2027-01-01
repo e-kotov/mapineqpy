@@ -32,6 +32,8 @@ dev = [
 
 docs = [
     "quartodoc",
+    # quartodoc 0.11.1 does not work with griffe 2
+    "griffe<2",
     "jupyter",
     "gisco_geodata",
     "eurostat",
