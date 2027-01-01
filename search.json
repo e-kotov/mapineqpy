@@ -1,71 +1,38 @@
 [
   {
-    "objectID": "reference/options.html",
-    "href": "reference/options.html",
-    "title": "options",
+    "objectID": "reference/sources.html",
+    "href": "reference/sources.html",
+    "title": "sources",
     "section": "",
-    "text": "options\nConfiguration options for mapineqpy.\nThis module provides a global options dictionary that allows users to configure the behavior of the library at runtime.\nKeys: skip_filter_check (bool): If True, skips the additional validation step in mi.data() that checks for duplicate geographic regions (which usually indicate missing filters). Default is False.\nExample:\nimport mapineqpy as mi\n\n# Disable the filter check\nmi.options[\"skip_filter_check\"] = True\n\n\n\n\n\nName\nDescription\n\n\n\n\noptions\nA dictionary for global configuration options.",
-    "crumbs": [
-      "API Reference",
-      "Options",
-      "options"
-    ]
-  },
-  {
-    "objectID": "reference/options.html#attributes",
-    "href": "reference/options.html#attributes",
-    "title": "options",
-    "section": "",
-    "text": "Name\nDescription\n\n\n\n\noptions\nA dictionary for global configuration options.",
-    "crumbs": [
-      "API Reference",
-      "Options",
-      "options"
-    ]
-  },
-  {
-    "objectID": "reference/source_coverage.html",
-    "href": "reference/source_coverage.html",
-    "title": "source_coverage",
-    "section": "",
-    "text": "source_coverage\nsource_coverage(source_name, limit=2500)\nGet the NUTS level and Year coverage for a specific data source.\nArgs: source_name (str): The name of the data source. limit (int): Maximum number of results to fetch. Default is 2500.\nReturns: pd.DataFrame: A DataFrame with coverage metadata: - nuts_level: NUTS level - year: Year - source_name: Name of the data source - short_description: Short description of the data source - description: Full description of the data source\nExample:\nmi.source_coverage(\"BD_HGNACE2_R3\")",
+    "text": "sources\n\n\n\n\n\nName\nDescription\n\n\n\n\nsource_coverage\nGet the NUTS level and Year coverage for a specific data source.\n\n\nsources\nGet a list of available data sources.\n\n\n\n\n\nsources.source_coverage(source_name, limit=2500)\nGet the NUTS level and Year coverage for a specific data source.\nArgs: source_name (str): The name of the data source. limit (int): Maximum number of results to fetch. Default is 2500.\nReturns: pd.DataFrame: A DataFrame with coverage metadata: - nuts_level: NUTS level - year: Year - source_name: Name of the data source - short_description: Short description of the data source - description: Full description of the data source\nExample:\nmi.source_coverage(\"BD_HGNACE2_R3\")\n\n\n\nsources.sources(level, year=None, limit=2500)\nGet a list of available data sources.\nArgs: level (str): A string specifying the NUTS level (“0”, “1”, “2”, “3”). year (int, optional): An integer specifying the year. Default is None. limit (int): Maximum number of results to fetch. Default is 2500.\nReturns: pd.DataFrame: A DataFrame with source metadata, containing: - source_name: Name of the data source - short_description: Short description of the data source - description: Full description of the data source\nExample:\nmi.sources(\"3\", limit=10)\nmi.sources(\"3\", year=2020)",
     "crumbs": [
       "API Reference",
       "Core Functions",
-      "source_coverage"
+      "sources"
     ]
   },
   {
-    "objectID": "reference/index.html",
-    "href": "reference/index.html",
-    "title": "Function reference",
+    "objectID": "reference/sources.html#functions",
+    "href": "reference/sources.html#functions",
+    "title": "sources",
     "section": "",
-    "text": "Functions for accessing Mapineq API.\n\n\n\nsources\n\n\n\nsource_coverage\nGet the NUTS level and Year coverage for a specific data source.\n\n\nsource_filters\n\n\n\ndata\n\n\n\nnuts_levels\nGet a list of available NUTS levels.\n\n\n\n\n\n\nConfiguration options.\n\n\n\noptions\nConfiguration options for mapineqpy.",
+    "text": "Name\nDescription\n\n\n\n\nsource_coverage\nGet the NUTS level and Year coverage for a specific data source.\n\n\nsources\nGet a list of available data sources.\n\n\n\n\n\nsources.source_coverage(source_name, limit=2500)\nGet the NUTS level and Year coverage for a specific data source.\nArgs: source_name (str): The name of the data source. limit (int): Maximum number of results to fetch. Default is 2500.\nReturns: pd.DataFrame: A DataFrame with coverage metadata: - nuts_level: NUTS level - year: Year - source_name: Name of the data source - short_description: Short description of the data source - description: Full description of the data source\nExample:\nmi.source_coverage(\"BD_HGNACE2_R3\")\n\n\n\nsources.sources(level, year=None, limit=2500)\nGet a list of available data sources.\nArgs: level (str): A string specifying the NUTS level (“0”, “1”, “2”, “3”). year (int, optional): An integer specifying the year. Default is None. limit (int): Maximum number of results to fetch. Default is 2500.\nReturns: pd.DataFrame: A DataFrame with source metadata, containing: - source_name: Name of the data source - short_description: Short description of the data source - description: Full description of the data source\nExample:\nmi.sources(\"3\", limit=10)\nmi.sources(\"3\", year=2020)",
     "crumbs": [
       "API Reference",
-      "Function reference"
+      "Core Functions",
+      "sources"
     ]
   },
   {
-    "objectID": "reference/index.html#core-functions",
-    "href": "reference/index.html#core-functions",
-    "title": "Function reference",
+    "objectID": "reference/nuts_levels.html",
+    "href": "reference/nuts_levels.html",
+    "title": "nuts_levels",
     "section": "",
-    "text": "Functions for accessing Mapineq API.\n\n\n\nsources\n\n\n\nsource_coverage\nGet the NUTS level and Year coverage for a specific data source.\n\n\nsource_filters\n\n\n\ndata\n\n\n\nnuts_levels\nGet a list of available NUTS levels.",
+    "text": "nuts_levels\nnuts_levels()\nGet a list of available NUTS levels.\nReturns: list: A list of valid NUTS levels as strings that will be accepted by other functions.\nExample:\nmi.nuts_levels()\n# ['3', '2', '1', '0']",
     "crumbs": [
       "API Reference",
-      "Function reference"
-    ]
-  },
-  {
-    "objectID": "reference/index.html#options",
-    "href": "reference/index.html#options",
-    "title": "Function reference",
-    "section": "",
-    "text": "Configuration options.\n\n\n\noptions\nConfiguration options for mapineqpy.",
-    "crumbs": [
-      "API Reference",
-      "Function reference"
+      "Core Functions",
+      "nuts_levels"
     ]
   },
   {
@@ -90,6 +57,18 @@
       "API Reference",
       "Core Functions",
       "data"
+    ]
+  },
+  {
+    "objectID": "reference/source_coverage.html",
+    "href": "reference/source_coverage.html",
+    "title": "source_coverage",
+    "section": "",
+    "text": "source_coverage\nsource_coverage(source_name, limit=2500)\nGet the NUTS level and Year coverage for a specific data source.\nArgs: source_name (str): The name of the data source. limit (int): Maximum number of results to fetch. Default is 2500.\nReturns: pd.DataFrame: A DataFrame with coverage metadata: - nuts_level: NUTS level - year: Year - source_name: Name of the data source - short_description: Short description of the data source - description: Full description of the data source\nExample:\nmi.source_coverage(\"BD_HGNACE2_R3\")",
+    "crumbs": [
+      "API Reference",
+      "Core Functions",
+      "source_coverage"
     ]
   },
   {
@@ -128,27 +107,60 @@
     "text": "Citation\nTo cite mapineqpy and the data/API, please use:\nKotov E. “mapineqpy: A Python package for accessing Mapineq API data.” 2024. Available at: https://github.com/e-kotov/mapineqpy\nMills M, Leasure D (2024). “Mapineq Link: Geospatial Dashboard and Database.” doi:10.5281/zenodo.13864000 https://doi.org/10.5281/zenodo.13864000."
   },
   {
-    "objectID": "reference/sources.html",
-    "href": "reference/sources.html",
-    "title": "sources",
+    "objectID": "reference/options.html",
+    "href": "reference/options.html",
+    "title": "options",
     "section": "",
-    "text": "sources\n\n\n\n\n\nName\nDescription\n\n\n\n\nsource_coverage\nGet the NUTS level and Year coverage for a specific data source.\n\n\nsources\nGet a list of available data sources.\n\n\n\n\n\nsources.source_coverage(source_name, limit=2500)\nGet the NUTS level and Year coverage for a specific data source.\nArgs: source_name (str): The name of the data source. limit (int): Maximum number of results to fetch. Default is 2500.\nReturns: pd.DataFrame: A DataFrame with coverage metadata: - nuts_level: NUTS level - year: Year - source_name: Name of the data source - short_description: Short description of the data source - description: Full description of the data source\nExample:\nmi.source_coverage(\"BD_HGNACE2_R3\")\n\n\n\nsources.sources(level, year=None, limit=2500)\nGet a list of available data sources.\nArgs: level (str): A string specifying the NUTS level (“0”, “1”, “2”, “3”). year (int, optional): An integer specifying the year. Default is None. limit (int): Maximum number of results to fetch. Default is 2500.\nReturns: pd.DataFrame: A DataFrame with source metadata, containing: - source_name: Name of the data source - short_description: Short description of the data source - description: Full description of the data source\nExample:\nmi.sources(\"3\", limit=10)\nmi.sources(\"3\", year=2020)",
+    "text": "options\nConfiguration options for mapineqpy.\nThis module provides a global options dictionary that allows users to configure the behavior of the library at runtime.\nKeys: skip_filter_check (bool): If True, skips the additional validation step in mi.data() that checks for duplicate geographic regions (which usually indicate missing filters). Default is False.\nExample:\nimport mapineqpy as mi\n\n# Disable the filter check\nmi.options[\"skip_filter_check\"] = True\n\n\n\n\n\nName\nDescription\n\n\n\n\noptions\nA dictionary for global configuration options.",
     "crumbs": [
       "API Reference",
-      "Core Functions",
-      "sources"
+      "Options",
+      "options"
     ]
   },
   {
-    "objectID": "reference/sources.html#functions",
-    "href": "reference/sources.html#functions",
-    "title": "sources",
+    "objectID": "reference/options.html#attributes",
+    "href": "reference/options.html#attributes",
+    "title": "options",
     "section": "",
-    "text": "Name\nDescription\n\n\n\n\nsource_coverage\nGet the NUTS level and Year coverage for a specific data source.\n\n\nsources\nGet a list of available data sources.\n\n\n\n\n\nsources.source_coverage(source_name, limit=2500)\nGet the NUTS level and Year coverage for a specific data source.\nArgs: source_name (str): The name of the data source. limit (int): Maximum number of results to fetch. Default is 2500.\nReturns: pd.DataFrame: A DataFrame with coverage metadata: - nuts_level: NUTS level - year: Year - source_name: Name of the data source - short_description: Short description of the data source - description: Full description of the data source\nExample:\nmi.source_coverage(\"BD_HGNACE2_R3\")\n\n\n\nsources.sources(level, year=None, limit=2500)\nGet a list of available data sources.\nArgs: level (str): A string specifying the NUTS level (“0”, “1”, “2”, “3”). year (int, optional): An integer specifying the year. Default is None. limit (int): Maximum number of results to fetch. Default is 2500.\nReturns: pd.DataFrame: A DataFrame with source metadata, containing: - source_name: Name of the data source - short_description: Short description of the data source - description: Full description of the data source\nExample:\nmi.sources(\"3\", limit=10)\nmi.sources(\"3\", year=2020)",
+    "text": "Name\nDescription\n\n\n\n\noptions\nA dictionary for global configuration options.",
     "crumbs": [
       "API Reference",
-      "Core Functions",
-      "sources"
+      "Options",
+      "options"
+    ]
+  },
+  {
+    "objectID": "reference/index.html",
+    "href": "reference/index.html",
+    "title": "Function reference",
+    "section": "",
+    "text": "Functions for accessing Mapineq API.\n\n\n\nsources\n\n\n\nsource_coverage\nGet the NUTS level and Year coverage for a specific data source.\n\n\nsource_filters\n\n\n\ndata\n\n\n\nnuts_levels\nGet a list of available NUTS levels.\n\n\n\n\n\n\nConfiguration options.\n\n\n\noptions\nConfiguration options for mapineqpy.",
+    "crumbs": [
+      "API Reference",
+      "Function reference"
+    ]
+  },
+  {
+    "objectID": "reference/index.html#core-functions",
+    "href": "reference/index.html#core-functions",
+    "title": "Function reference",
+    "section": "",
+    "text": "Functions for accessing Mapineq API.\n\n\n\nsources\n\n\n\nsource_coverage\nGet the NUTS level and Year coverage for a specific data source.\n\n\nsource_filters\n\n\n\ndata\n\n\n\nnuts_levels\nGet a list of available NUTS levels.",
+    "crumbs": [
+      "API Reference",
+      "Function reference"
+    ]
+  },
+  {
+    "objectID": "reference/index.html#options",
+    "href": "reference/index.html#options",
+    "title": "Function reference",
+    "section": "",
+    "text": "Configuration options.\n\n\n\noptions\nConfiguration options for mapineqpy.",
+    "crumbs": [
+      "API Reference",
+      "Function reference"
     ]
   },
   {
@@ -173,18 +185,6 @@
       "API Reference",
       "Core Functions",
       "source_filters"
-    ]
-  },
-  {
-    "objectID": "reference/nuts_levels.html",
-    "href": "reference/nuts_levels.html",
-    "title": "nuts_levels",
-    "section": "",
-    "text": "nuts_levels\nnuts_levels()\nGet a list of available NUTS levels.\nReturns: list: A list of valid NUTS levels as strings that will be accepted by other functions.\nExample:\nmi.nuts_levels()\n# ['3', '2', '1', '0']",
-    "crumbs": [
-      "API Reference",
-      "Core Functions",
-      "nuts_levels"
     ]
   }
 ]
